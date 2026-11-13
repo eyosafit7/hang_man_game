@@ -32,20 +32,22 @@ def draw_img(life):
 
     print("           |   ")
 
-def search(words,word):
+def search(word,letter):
     count = 0
-    for i in range(len(words)):
-        if words[i] == word:
-            char_gotten[i] = words[i]
+    for i in range(len(word)):
+        if word[i] == letter:
+            char_gotten[i] = word[i]
             count += 1
     return count
 
-
-random_words = ["juice","puppy","happy","animation","bored","lemon","cycle",
-                "buddy","fruit","sleep","art","python","cry","help","question",
-                "zebra","lion","tiger","anger","barber","safe","game","hair",
-                "bucket","graph","subject","television","tiktok","code","program"]
-guess_words = random.choice(random_words)
+word_package = {
+    "animals" : ["tiger","lion","fish","cat","dog","rat","elephant","zebra","donkey","horse","puppy","capbra"],
+    "technology" : ["television","program","code","graph","python","phone","game","course","animation","java"],
+    "country" : ["ethiopia","japan","kenya","america","italy","spain","argentina","portugal","brazil","india"],
+    "plants" : ["banana","mango","papaya","watermelon","lemon","tree","fruit","leaf","root","strawberry",'cherry']
+}
+hint = random.choice(['animals','technology','country','plants'])
+guess_words = random.choice(word_package[hint])
 left_life = 6
 char_gotten = ["_"] * len(guess_words)
 gotten = []
@@ -58,7 +60,20 @@ while left_life > 0 and "_" in char_gotten:
 
     if user_data == "quit":
         break
-    if len(user_data) == 1 and user_data.isalpha():
+
+    elif user_data == "help":
+        print("Quit : to exit from the game")
+        print("Hint : to get the hint in exchange of '3' life")
+
+    elif user_data == "hint":
+        if left_life <= 3:
+            print("you need atleast '3' life to get hint")
+            continue
+        left_life -= 3
+        print(f"you exchanged '3' life with hint")
+        print(f"Hint : the catagory of '{hint}'")
+
+    elif len(user_data) == 1 and user_data.isalpha():
         count = search(guess_words,user_data)
 
         if count > 0:
@@ -74,11 +89,11 @@ while left_life > 0 and "_" in char_gotten:
                 missed.append(user_data)
             else:
                 print(f"you already typed {user_data} and failed")
-        print("---------------    ---------------")
-        draw_img(left_life)
         print(" ")
     else:
         print(f"{user_data} is not valid, type one letter only")
+    draw_img(left_life)
+    print("---------------    ---------------")
 
 if "_" not in char_gotten:
     print("you won!")
