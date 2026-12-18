@@ -1,53 +1,20 @@
-# 🎮 Hangman Game
+# Hangman game 
 
-A simple command-line Hangman game built with Python. Players try to guess a hidden word one letter at a time before running out of attempts.
+this Hangman game is presented to you by liqlaqo games( I just make it right now ).
 
-##  Features
+## this is everthing you need to know before playing the game
 
-- **Random Word Selection:** A random word is selected for each game.
-- **Interactive Gameplay:** Players enter letters to guess the hidden word.
-- **Guess Tracking:** Keeps track of correctly guessed and incorrect letters.
-- **Hints:** Provides hints to help players guess the word.
-- **Attempt Limit:** Limits the number of incorrect guesses allowed.
-- **Win/Lose Detection:** Determines whether the player wins or loses.
+ - you have 6 lives for sure!
+ - if you wanna get hint you have to **lose 3 lives**, i think it is too much
+   but the goal is to have an alternative but hidering you from using it( makes sense ).
+ - in **Hint** you have 4 catagories: animals, country, technology and plants.
+ - the game is not case-sensetive even if it explicity tells you to type the answers in           capitalization. you can you small or capital letter to give the answer.
+ - final thing is that **Have A Fun!**
 
+## I can't explain how everything works right here
 
-##  Installation
+I have used vanilla python which litrally with out any library. i have used lists to save all of the data because lists are mutualistics so i can manuplate them from any where i want. i have used `random.choice()` to pick a random words from the lists and that's enough, i think so.
 
-1. Clone the repository:
+If you want you can explore the code. i haven't used any comment so it may feel a little bit crunked.
 
-   ```bash
-   git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
-   ```
-
-2. Navigate to the project directory:
-
-   ```bash
-   cd YOUR-REPOSITORY
-   ```
-
-3. Run the game:
-
-   ```bash
-   python main.py
-   ```
-
-## How to Play
-
-1. Start the game.
-2. A hidden word will be randomly selected.
-3. Enter one letter at a time.
-4. Correct guesses reveal letters in the word.
-5. Incorrect guesses reduce your remaining attempts.
-6. Guess the complete word before running out of attempts to win!
-
-## What I Learned
-
-Through this project, I practiced:
-
-- Python functions and conditional statements.
-- Loops and user input handling.
-- Lists and string manipulation.
-- Random selection using Python's `random` module.
-- Building interactive command-line applications.
-- Breaking a problem into smaller logical steps.
+**Thank You!**
